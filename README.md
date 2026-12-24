@@ -1,4 +1,4 @@
-# TestPilot · 测试专属 AI 工作台
+# TestPilot · 测试工作台
 
 [![CI](https://github.com/ziroumeng/testpilot/actions/workflows/ci.yml/badge.svg)](https://github.com/ziroumeng/testpilot/actions)
 
