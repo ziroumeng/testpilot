@@ -1,7 +1,6 @@
 # TestPilot · 测试专属 AI 工作台
 
-<!-- 推送到 GitHub 后取消下面注释，并把 OWNER/REPO 换成你的仓库地址，即可显示 CI 状态徽章 -->
-<!-- [![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions) -->
+[![CI](https://github.com/ziroumeng/testpilot/actions/workflows/ci.yml/badge.svg)](https://github.com/ziroumeng/testpilot/actions)
 
 面向软件测试工程师的个人质量工作平台：把 **测试用例、Bug / 日志 / SQL 分析、回归清单、测试报告、知识库** 串成一条完整链路，用大模型把零散的分析、造例、排查、报告工作自动化。
 
