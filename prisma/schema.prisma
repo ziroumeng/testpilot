@@ -1,0 +1,140 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  passwordHash String
+  displayName  String   @default("QA")
+  createdAt    DateTime @default(now())
+}
+
+model Node {
+  id       Int     @id @default(autoincrement())
+  parentId Int?
+  level    Int
+  name     String
+  sort     Int     @default(0)
+  enabled  Boolean @default(true)
+}
+
+model Case {
+  id           Int      @id @default(autoincrement())
+  code         String?
+  title        String
+  nodeId       Int?
+  priority     String   @default("P1")
+  type         String   @default("功能")
+  status       String   @default("未执行")
+  precondition String?
+  steps        String?
+  expected     String?
+  version      String   @default("v1")
+  sourceTaskId Int?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model CaseRun {
+  id           Int      @id @default(autoincrement())
+  caseId       Int?
+  title        String?
+  code         String?
+  nodeId       Int?
+  suite        String?
+  source       String   @default("手工")
+  detail       String?
+  status       String
+  note         String?
+  regressionId Int?
+  importId     Int?
+  duration     Int?
+  createdAt    DateTime @default(now())
+}
+
+model Import {
+  id        Int      @id @default(autoincrement())
+  source    String
+  name      String
+  kind      String?
+  meta      String?
+  total     Int      @default(0)
+  passed    Int      @default(0)
+  failed    Int      @default(0)
+  skipped   Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model Task {
+  id           Int      @id @default(autoincrement())
+  parentId     Int?
+  type         String
+  title        String
+  nodeId       Int?
+  risk         String   @default("P1")
+  status       String   @default("待补充")
+  input        String?
+  output       String?
+  completeness Int      @default(0)
+  error        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Knowledge {
+  id           Int      @id @default(autoincrement())
+  code         String?
+  title        String
+  category     String   @default("历史 Bug 库")
+  nodeId       Int?
+  risk         String   @default("P1")
+  version      Int      @default(1)
+  status       String   @default("待审核")
+  content      String?
+  sourceTaskId Int?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Regression {
+  id        Int      @id @default(autoincrement())
+  title     String
+  version   String?
+  note      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model RegressionItem {
+  id           Int    @id @default(autoincrement())
+  regressionId Int
+  caseId       Int?
+  knowledgeId  Int?
+  title        String?
+  nodeId       Int?
+  priority     String @default("P1")
+  reason       String?
+  status       String @default("未执行")
+  sort         Int    @default(0)
+}
+
+model Report {
+  id         Int      @id @default(autoincrement())
+  title      String
+  version    String?
+  conclusion String?
+  content    String?
+  sources    String?
+  createdAt  DateTime @default(now())
+}
+
+model Config {
+  key   String @id
+  value String
+}

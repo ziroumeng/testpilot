@@ -1,0 +1,46 @@
+{
+  "name": "testpilot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TestPilot - 测试专属 AI 工作台",
+  "scripts": {
+    "start": "vite build --config web/vite.config.ts && tsx server/index.ts",
+    "dev:server": "tsx watch server/index.ts",
+    "dev:web": "vite --config web/vite.config.ts",
+    "build": "vite build --config web/vite.config.ts",
+    "test": "vitest run",
+    "db:push": "prisma db push",
+    "typecheck": "tsc --noEmit && tsc -p web/tsconfig.json --noEmit",
+    "smoke": "node scripts/smoke-ai.mjs",
+    "smoke:imports": "node scripts/smoke-imports.mjs"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "bcryptjs": "^3.0.3",
+    "docx": "^9.17.0",
+    "exceljs": "^4.4.0",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "jszip": "^3.10.2",
+    "prisma": "^6.19.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/supertest": "^7.2.1",
+    "@vitejs/plugin-react": "^4.7.0",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^6.3.5",
+    "vitest": "^5.1.2"
+  }
+}
